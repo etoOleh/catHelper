@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <h1>Ссылки</h1>
+            <div class="tabs" role="tablist" aria-label="Разделы">
+                <button class="tab is-active" type="button" data-view="links">Просмотр</button>
+                <button class="tab" type="button" data-view="settings">Настройка</button>
+            </div>
+        </header>
+
+        <section class="view is-active" id="linksView" aria-label="Список ссылок">
+            <div class="link-list" id="linkList"></div>
+            <p class="empty" id="emptyLinks" hidden>Добавьте первую ссылку в настройках.</p>
+        </section>
+
+        <section class="view" id="settingsView" aria-label="Настройка ссылок">
+            <form class="form" id="linkForm">
+                <label>
+                    <span>Текст</span>
+                    <input id="titleInput" type="text" placeholder="Главная" autocomplete="off" required>
+                </label>
+                <label>
+                    <span>Ссылка</span>
+                    <input id="urlInput" type="text" placeholder="/ или https://example.com" autocomplete="off" required>
+                </label>
+                <button class="primary" type="submit">Добавить</button>
+            </form>
+
+            <div class="settings-list" id="settingsList"></div>
+            <p class="empty" id="emptySettings" hidden>Пока нет сохраненных ссылок.</p>
+        </section>
+    </main>
+</body>
+</html>

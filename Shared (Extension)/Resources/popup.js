@@ -1,4 +1,5 @@
 const storageKey = "savedLinks";
+const extensionApi = globalThis.browser ?? globalThis.chrome;
 const defaultLinks = [
     { title: "Главная", url: "/" }
 ];
@@ -17,13 +18,13 @@ const urlInput = document.getElementById("urlInput");
 let links = [];
 
 async function loadLinks() {
-    const result = await browser.storage.local.get(storageKey);
+    const result = await extensionApi.storage.local.get(storageKey);
     links = Array.isArray(result[storageKey]) ? result[storageKey] : defaultLinks;
     render();
 }
 
 async function saveLinks() {
-    await browser.storage.local.set({ [storageKey]: links });
+    await extensionApi.storage.local.set({ [storageKey]: links });
     render();
 }
 
@@ -100,7 +101,7 @@ function createActionButton(text, label, action, disabled, extraClass = "") {
 }
 
 async function openLink(link) {
-    const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+    const tabs = await extensionApi.tabs.query({ active: true, currentWindow: true });
     const activeTab = tabs[0];
 
     if (!activeTab?.id) {
@@ -108,7 +109,7 @@ async function openLink(link) {
     }
 
     const targetUrl = resolveUrl(link.url, activeTab.url);
-    await browser.tabs.update(activeTab.id, { url: targetUrl });
+    await extensionApi.tabs.update(activeTab.id, { url: targetUrl });
     window.close();
 }
 

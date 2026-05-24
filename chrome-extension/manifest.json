@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Site Home",
+  "version": "1.0",
+  "description": "Quickly open saved links for the current site.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "icons": {
+      "48": "images/icons8-home-48.png",
+      "96": "images/icons8-home-96.png",
+      "128": "images/icons8-home-128.png",
+      "256": "images/icons8-home-256.png",
+      "512": "images/icons8-home-512.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Saved Links",
+    "default_popup": "popup.html"
+  }
+}
